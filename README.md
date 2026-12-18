@@ -4,6 +4,13 @@ The official JavaScript and TypeScript library for the [Pushimo](https://pushimo
 notifications from your Node.js applications, scripts, serverless functions and servers to your own
 connected phones.
 
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pushimo-javascript-demo-dark.svg">
+  <img alt="JavaScript code sends a push through the Pushimo API to your phone" src="assets/pushimo-javascript-demo-light.svg" width="100%">
+</picture>
+</p>
+
 ```ts
 import { Pushimo } from 'pushimo';
 
@@ -108,8 +115,10 @@ happens right after, asynchronously. The API does not report per-phone delivery.
 | `dedupeKey` | `string`                                      | Up to 128 characters. The same key within 24 hours returns the original result and sends nothing new.                                                                         |
 | `devices`   | `string[]`                                    | Up to 20 phone ids (`dev_…`, from `account()`). Unknown ids are ignored; if none can receive push, every phone receives it.                                                   |
 
-Text is stored as plain text: the API removes HTML tags and turns `<a href="…">text</a>` into
-`text (…)`. Length limits apply after that cleaning, so they are checked by the API, not locally.
+Formatting: `message` may use `<b>`/`<strong>`, `<i>`/`<em>`, `<u>`, `<p>`, `<br>` and `<a href="https://…">`
+links (http/https only). Every other tag is removed by the API, and links show only their text in the apps.
+The API also keeps a plain-text copy for lock screens. Length limits apply after that cleaning, so they are
+checked by the API, not locally.
 Lengths count Unicode characters, so emoji and accented letters count as one.
 
 One accepted send counts as one notification against your monthly quota, however many phones
